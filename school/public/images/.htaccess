@@ -1,0 +1,12 @@
+# Deny directory listing
+Options -Indexes
+
+# Only allow image files
+<FilesMatch "\.(php|phps|phtml|php3|php4|php5|php7|php8|pht|phtml|shtml|cgi|pl|py|asp|aspx|sh|bat|exe|com)$">
+    Deny from all
+</FilesMatch>
+
+# Allow image types
+<FilesMatch "\.(jpg|jpeg|png|gif|webp|svg|ico)$">
+    Allow from all
+</FilesMatch>

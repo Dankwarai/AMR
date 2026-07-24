@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS transcripts (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    student_id INT UNSIGNED NOT NULL,
+    generated_by INT UNSIGNED NOT NULL,
+    session_ids JSON NOT NULL,
+    generated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+    FOREIGN KEY (generated_by) REFERENCES users(id)
+);

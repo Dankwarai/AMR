@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS exam_sessions (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    exam_id INT UNSIGNED NOT NULL,
+    date DATE NOT NULL,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL,
+    invigilator_id INT UNSIGNED DEFAULT NULL,
+    notes TEXT DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (exam_id) REFERENCES exams(id) ON DELETE CASCADE,
+    FOREIGN KEY (invigilator_id) REFERENCES users(id) ON DELETE SET NULL
+);
+
+ALTER TABLE exams ADD COLUMN has_schedule TINYINT(1) DEFAULT 0 AFTER is_active;
